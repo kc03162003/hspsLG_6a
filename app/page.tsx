@@ -14,7 +14,7 @@ const places=[
   {id:'speed',area:'數學街區',subject:'math',title:'速率',place:'城市配送站',x:37,y:20,url:'',tone:'green',thumb:'36% 16%',colorX:36,colorY:19,comingSoon:true},
   {id:'fox',area:'國語街區',subject:'chinese',title:'狐假虎威',place:'森林真相局',x:89,y:43,url:'https://kc03162003.github.io/fox_tiger_exam/',tone:'orange',thumb:'88% 40%',colorX:88,colorY:42,comingSoon:false},
   {id:'fort',area:'國語街區',subject:'chinese',title:'空城計',place:'西城情報局',x:67,y:19,url:'https://kc03162003.github.io/Empty-Fort-Strategy_exam/',tone:'teal',thumb:'67% 15%',colorX:67,colorY:18,comingSoon:false},
-  {id:'little-women',area:'國語街區',subject:'chinese',title:'小婦人的耶誕節',place:'馬區家暖心屋',x:69,y:45,url:'',tone:'christmas',thumb:'70% 43%',colorX:69,colorY:45,comingSoon:true},
+  {id:'little-women',area:'國語街區',subject:'chinese',title:'小婦人的耶誕節',place:'馬區家暖心屋',x:69,y:45,url:'https://kc03162003.github.io/Little-Women/',tone:'christmas',thumb:'70% 43%',colorX:69,colorY:45,comingSoon:false},
   {id:'green-gables-tea',area:'國語街區',subject:'chinese',title:'下午茶風波',place:'綠屋友誼調查局',x:17,y:22,url:'https://kc03162003.github.io/Anne-of-Green-Gables/',tone:'tea',thumb:'15% 18%',colorX:17,colorY:22,comingSoon:false},
 ] as const;
 const validGameIds=new Set(places.map(p=>p.id));
