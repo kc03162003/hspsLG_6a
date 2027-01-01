@@ -17,7 +17,7 @@ const places=[
   {id:'little-women',area:'國語街區',subject:'chinese',title:'小婦人的耶誕節',place:'馬區家暖心屋',x:69,y:45,url:'https://kc03162003.github.io/Little-Women/',tone:'christmas',thumb:'70% 43%',colorX:69,colorY:45,comingSoon:false},
   {id:'green-gables-tea',area:'國語街區',subject:'chinese',title:'下午茶風波',place:'綠屋友誼調查局',x:17,y:22,url:'https://kc03162003.github.io/Anne-of-Green-Gables/',tone:'tea',thumb:'15% 18%',colorX:17,colorY:22,comingSoon:false},
   {id:'orange',area:'國語街區',subject:'chinese',title:'橘子',place:'冬日列車站',x:43,y:53,url:'https://kc03162003.github.io/orange/',tone:'orange',thumb:'43% 50%',colorX:43,colorY:51,comingSoon:false},
-  {id:'basketball2026',area:'休閒街區',subject:'leisure',title:'班際籃球賽',place:'熱血球場',x:52,y:40,url:'https://kc03162003.github.io/basketball2026',tone:'green',thumb:'52% 38%',colorX:52,colorY:38,comingSoon:false},
+  {id:'basketball2026',area:'休閒街區',subject:'leisure',title:'班際籃球賽',place:'熱血球場',x:18,y:77,url:'https://kc03162003.github.io/basketball2026',tone:'green',thumb:'18% 75%',colorX:18,colorY:75,comingSoon:false},
 ] as const;
 const validGameIds=new Set(places.map(p=>p.id));
 const cleanName=(name:string)=>name.trim().replace(/\s+/g,' ');
