@@ -16,6 +16,7 @@ const places=[
   {id:'fort',area:'國語街區',subject:'chinese',title:'空城計',place:'西城情報局',x:67,y:19,url:'https://kc03162003.github.io/Empty-Fort-Strategy_exam/',tone:'teal',thumb:'67% 15%',colorX:67,colorY:18,comingSoon:false},
   {id:'little-women',area:'國語街區',subject:'chinese',title:'小婦人的耶誕節',place:'馬區家暖心屋',x:69,y:45,url:'https://kc03162003.github.io/Little-Women/',tone:'christmas',thumb:'70% 43%',colorX:69,colorY:45,comingSoon:false},
   {id:'green-gables-tea',area:'國語街區',subject:'chinese',title:'下午茶風波',place:'綠屋友誼調查局',x:17,y:22,url:'https://kc03162003.github.io/Anne-of-Green-Gables/',tone:'tea',thumb:'15% 18%',colorX:17,colorY:22,comingSoon:false},
+  {id:'orange',area:'國語街區',subject:'chinese',title:'橘子',place:'冬日列車站',x:43,y:53,url:'https://kc03162003.github.io/orange/',tone:'orange',thumb:'43% 50%',colorX:43,colorY:51,comingSoon:false},
 ] as const;
 const validGameIds=new Set(places.map(p=>p.id));
 const cleanName=(name:string)=>name.trim().replace(/\s+/g,' ');
