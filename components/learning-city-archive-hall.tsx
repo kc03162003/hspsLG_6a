@@ -1,0 +1,23 @@
+'use client';
+import { Award, CalendarDays, ExternalLink, LockKeyhole, Search, Trophy, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import type { CertificateRecord, FigureRecord } from '@/lib/learning-city-shared';
+import { isHiddenEdition } from '@/lib/learning-city-shared';
+
+export type HallPlace={id:string;area:string;subject:string;title:string;url:string};
+type Props={open:boolean;onClose:()=>void;playerName:string;figures:FigureRecord[];certificates:CertificateRecord[];places:readonly HallPlace[];onImport:()=>void;onExport:()=>void;initialTab?:'figures'|'certificates'};
+
+export function LearningCityArchiveHall({open,onClose,playerName,figures,certificates,places,onImport,onExport,initialTab='figures'}:Props){
+  const [tab,setTab]=useState<'figures'|'certificates'>(initialTab);const [query,setQuery]=useState('');const [game,setGame]=useState('all');const [selected,setSelected]=useState<CertificateRecord|null>(null);
+  useEffect(()=>{setTab(initialTab)},[initialTab]);
+  const visibleFigures=useMemo(()=>figures.filter(f=>(game==='all'||f.gameId===game)&&(!query||`${f.name}${f.gameTitle}${f.description||''}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))),[figures,game,query]);
+  const visibleCertificates=useMemo(()=>certificates.filter(c=>(game==='all'||c.gameId===game)&&(!query||`${c.title}${c.gameTitle}${c.summary}${c.details.join(' ')}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()))).sort((a,b)=>b.issuedAt.localeCompare(a.issuedAt)),[certificates,game,query]);
+  if(!open)return null;
+  return <div className="modal-backdrop" onMouseDown={onClose}><section className="museum-modal collection-modal" role="dialog" aria-modal="true" aria-labelledby="archive-title" onMouseDown={e=>e.stopPropagation()}><button className="close" onClick={onClose} aria-label="關閉"><X/></button>
+    <div className="modal-heading"><p><Trophy size={16}/>LEARNING CITY ARCHIVES</p><h2 id="archive-title">{playerName||'玩家'}的收藏與勳章館</h2><span>居民、公仔隱藏版與每次正式通關的歷史證書都保存在這台載具。</span></div>
+    <div className="archive-tabs" role="tablist"><button className={tab==='figures'?'active':''} onClick={()=>setTab('figures')}><Trophy size={15}/>公仔收藏館 <b>{figures.length}</b></button><button className={tab==='certificates'?'active':''} onClick={()=>setTab('certificates')}><Award size={15}/>歷史勳章館 <b>{certificates.length}</b></button></div>
+    <div className="collection-toolbar archive-toolbar"><label className="archive-search"><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜尋遊戲、日期或證書內容" aria-label="搜尋收藏與證書"/></label><select value={game} onChange={e=>setGame(e.target.value)} aria-label="依遊戲篩選"><option value="all">全部遊戲</option>{places.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</select><div className="backup-actions"><button onClick={onExport}>完整備份</button><button onClick={onImport}>匯入合併</button></div></div>
+    {tab==='figures'?<>{!figures.length?<div className="collection-empty"><span><LockKeyhole size={35}/></span><h3>收藏館還是空的</h3><p>完成遊戲並取得城市居民後，公仔會出現在這裡。</p></div>:<div className="collection-summary">已取得 <b>{figures.length}</b> 位城市居民・目前顯示 {visibleFigures.length} 筆</div>}<div className="figure-grid">{visibleFigures.map(f=><article className={`figure-card ${f.rarity}`} key={f.figureId}><div className="figure-image"><img src={f.imageUrl} alt={f.name}/><span>{isHiddenEdition(f)?'隱藏版':f.rarity}</span></div><small>{f.gameTitle}</small><h3>{f.name}</h3><p>{f.description||'從學習任務的結算扭蛋中相遇。'}</p><footer><span>{new Date(f.obtainedAt).toLocaleDateString('zh-TW')}</span><b>{f.duplicateCount?`重複獲得 × ${f.duplicateCount}`:'首次收藏'}</b></footer></article>)}</div></>:<>{!certificates.length?<div className="collection-empty"><span><Award size={35}/></span><h3>還沒有歷史證書</h3><p>完成一輪正式遊戲後，通關證書會保留在這裡。</p></div>:<div className="certificate-list">{visibleCertificates.map(c=><button className="certificate-card" key={c.certificateId} onClick={()=>setSelected(c)}><span className="certificate-seal"><Award size={22}/></span><span><small><CalendarDays size={12}/>{new Date(c.issuedAt).toLocaleString('zh-TW')}</small><b>{c.title}</b><em>{c.gameTitle}{c.hiddenEdition?'・含隱藏版':''}</em></span><ExternalLink size={15}/></button>)}</div>}</>}
+    {selected&&<div className="certificate-detail" role="dialog" aria-label="證書完整內容"><button className="close" onClick={()=>setSelected(null)} aria-label="關閉證書"><X/></button><p><Award size={15}/>歷史勳章證書</p><h3>{selected.title}</h3><small>{selected.gameTitle}・{new Date(selected.issuedAt).toLocaleString('zh-TW')}</small><p>{selected.summary}</p><ul>{selected.details.map((d,i)=><li key={i}>{d}</li>)}</ul>{typeof selected.score==='number'&&<b>本輪分數：{selected.score}</b>}</div>}
+  </section></div>;
+}
