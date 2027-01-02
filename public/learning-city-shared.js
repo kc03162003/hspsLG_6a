@@ -4,7 +4,8 @@
   function read(){try{return JSON.parse(localStorage.getItem(PROFILES)||'[]')}catch(e){return[]}}
   function active(){var id=localStorage.getItem(ACTIVE);return read().find(function(p){return p.playerId===id})||null}
   function encode(payload){return encodeURIComponent(JSON.stringify(payload))}
-  function drawCapsule(hiddenEditionAvailable,random){return hiddenEditionAvailable?((random||Math.random)()<.9?'hidden':'resident'):'resident'}
+  function drawCapsule(hiddenEditionAvailable,_random){return hiddenEditionAvailable?'hidden':'resident'}
+  function pickCapsuleFigure(hiddenFigures,residentFigures,random){var hidden=(hiddenFigures||[]).filter(Boolean),residents=(residentFigures||[]).filter(Boolean),pool=hidden.length?hidden:residents;if(!pool.length)return undefined;var value=Math.max(0,Math.min(.999999999,(random||Math.random)()));return pool[Math.floor(value*pool.length)]}
   function createCertificatePng(input){
     var canvas=document.createElement('canvas');canvas.width=1400;canvas.height=980;var ctx=canvas.getContext('2d');if(!ctx)return'';
     var gradient=ctx.createLinearGradient(0,0,1400,980);gradient.addColorStop(0,'#fffdf5');gradient.addColorStop(1,'#f3e0ad');ctx.fillStyle=gradient;ctx.fillRect(0,0,1400,980);
@@ -21,7 +22,7 @@
     openCollection:function(cityReturnUrl,tab){location.href=(cityReturnUrl||location.origin+'/hspsLG_6a/')+'?view=collection'+(tab==='history'?'&tab=history':'')},
     completeGame:function(result){var p=active();if(!p)throw new Error('No active player');var eventId=result.eventId||('event_'+Date.now()+'_'+Math.random().toString(36).slice(2));return Object.assign({},result,{schemaVersion:2,eventId:eventId,playerId:p.playerId,playerName:p.name})},
     syncUrl:function(cityReturnUrl,payload){return(cityReturnUrl||location.origin+'/hspsLG_6a/')+'#sync='+encode(payload)},
-    drawCapsule:drawCapsule,createCertificatePng:createCertificatePng,
+    drawCapsule:drawCapsule,pickCapsuleFigure:pickCapsuleFigure,createCertificatePng:createCertificatePng,
     getFigureCatalog:function(){return fetch((location.origin+'/hspsLG_6a/').replace(/\/$/,'')+'/learning-city-figures.json').then(function(r){return r.json()})},
     encode:encode
   }}

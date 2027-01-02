@@ -67,4 +67,11 @@ export function createCertificatePng(input:{title:string;gameTitle:string;issued
   return canvas.toDataURL('image/png');
 }
 
-export function drawCapsule(hiddenEditionAvailable:boolean,random=Math.random):'hidden'|'resident'{return hiddenEditionAvailable?(random()<.9?'hidden':'resident'):'resident'}
+export function drawCapsule(hiddenEditionAvailable:boolean,_random=Math.random):'hidden'|'resident'{return hiddenEditionAvailable?'hidden':'resident'}
+
+export function pickCapsuleFigure<T>(hiddenFigures:T[],residentFigures:T[],random=Math.random):T|undefined{
+  const pool=(hiddenFigures||[]).filter(Boolean).length?(hiddenFigures||[]).filter(Boolean):(residentFigures||[]).filter(Boolean);
+  if(!pool.length)return undefined;
+  const value=Math.max(0,Math.min(0.999999999,random()));
+  return pool[Math.floor(value*pool.length)];
+}
