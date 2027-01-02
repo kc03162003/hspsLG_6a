@@ -1,7 +1,7 @@
 export type FigureReviewStatus='visual-approved-name-or-game-confirmation-needed';
 export type CityFigureDefinition={figureId:string;name:string;description:string;imageUrl:string;defaultRarity:'common'|'rare'|'epic'|'legendary';reviewStatus:FigureReviewStatus};
 
-const image=(number:number)=>`https://kc03162003.github.io/hspsLG_6a/figures/city-resident-${String(number).padStart(2,'0')}.png`;
+const image=(number:number)=>`figures/city-resident-${String(number).padStart(2,'0')}.png`;
 const resident=(number:number,name:string,description:string):CityFigureDefinition=>({figureId:`city-resident-${String(number).padStart(2,'0')}`,name,description,imageUrl:image(number),defaultRarity:'common',reviewStatus:'visual-approved-name-or-game-confirmation-needed'});
 
 export const CITY_FIGURE_MANIFEST:readonly CityFigureDefinition[]=[
