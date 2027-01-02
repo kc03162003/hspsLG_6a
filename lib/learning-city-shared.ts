@@ -1,3 +1,5 @@
+import { getCityFigureDefinition } from '@/lib/learning-city-figures';
+
 export type Rarity='common'|'rare'|'epic'|'legendary';
 export type FigureRecord={figureId:string;name:string;gameId:string;gameTitle:string;rarity:Rarity;imageUrl:string;description?:string;obtainedAt:string;duplicateCount:number;lastObtainedAt:string;hiddenEdition?:boolean;editionLabel?:string};
 export type CertificateRecord={certificateId:string;completionId:string;gameId:string;gameTitle:string;issuedAt:string;title:string;summary:string;details:string[];score?:number;hiddenEdition?:boolean};
@@ -14,10 +16,13 @@ const iso=(v:unknown)=>typeof v==='string'&&v? v:new Date().toISOString();
 
 export function normalizeFigure(value:unknown,validGameIds:Set<string>):FigureRecord|null{
   if(!value||typeof value!=='object')return null;const v=value as Record<string,unknown>;
-  if(!['figureId','name','gameId','gameTitle','rarity','imageUrl'].every(k=>typeof v[k]==='string'&&v[k]!==''))return null;
-  if(!RARITIES.includes(v.rarity as Rarity)||!validGameIds.has(String(v.gameId)))return null;
+  if(!['figureId','gameId','gameTitle'].every(k=>typeof v[k]==='string'&&v[k]!==''))return null;
+  const definition=getCityFigureDefinition(String(v.figureId));
+  const name=definition?.name||text(v.name);const gameId=String(v.gameId);const gameTitle=String(v.gameTitle);const imageUrl=definition?.imageUrl||text(v.imageUrl);
+  const rarity=typeof v.rarity==='string'&&RARITIES.includes(v.rarity as Rarity)?v.rarity as Rarity:definition?.defaultRarity;
+  if(!name||!imageUrl||!rarity||!validGameIds.has(gameId))return null;
   const now=new Date().toISOString();
-  return{figureId:String(v.figureId),name:String(v.name),gameId:String(v.gameId),gameTitle:String(v.gameTitle),rarity:v.rarity as Rarity,imageUrl:String(v.imageUrl),description:text(v.description),obtainedAt:iso(v.obtainedAt||now),duplicateCount:typeof v.duplicateCount==='number'&&v.duplicateCount>=0?Math.floor(v.duplicateCount):0,lastObtainedAt:iso(v.lastObtainedAt||now),hiddenEdition:v.hiddenEdition===true||v.rarity==='legendary',editionLabel:text(v.editionLabel)};
+  return{figureId:String(v.figureId),name,gameId,gameTitle,rarity,imageUrl,description:definition?.description||text(v.description),obtainedAt:iso(v.obtainedAt||now),duplicateCount:typeof v.duplicateCount==='number'&&v.duplicateCount>=0?Math.floor(v.duplicateCount):0,lastObtainedAt:iso(v.lastObtainedAt||now),hiddenEdition:v.hiddenEdition===true||rarity==='legendary',editionLabel:text(v.editionLabel)};
 }
 
 export function normalizeCertificate(value:unknown,validGameIds:Set<string>,fallback?:Partial<CertificateRecord>):CertificateRecord|null{
